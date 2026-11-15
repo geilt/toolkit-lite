@@ -215,7 +215,7 @@ You're shown the current username and hostname as defaults — press Enter to ke
 them, or type your own. The script recommends using lowercase values and automatically sanitizes
 inputs (converting to lowercase, replacing spaces with hyphens, and removing Irish fadas or accented characters).
 On macOS, if you pick a hostname different from the machine's, it asks (required y/n) whether to also
-change the actual **local hostname** (System Settings → Sharing → `hostname.local`, e.g., `croi.local`) via `scutil`. Whatever name you
+change the actual **local hostname** (System Settings → Sharing → `hostname.local`, e.g., `devbox.local`) via `scutil`. Whatever name you
 choose carries over as the default for the tmux status-bar prompt, so you can
 press Enter there to use the same one.
 
