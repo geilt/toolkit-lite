@@ -32,7 +32,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 | jq | JSON CLI | `jq` |
 | CLI utilities | git, ripgrep, fd, fzf, bat, wget, gnupg | `git`, `rg`, `fd`, `fzf`, `bat`, `wget`, `gpg` |
 | Python (uv) | uv + CPython 3.11/3.12/3.13 (3.12 default) + ruff/ipython/httpie/pre-commit | `uv`, `python3`, `ruff` |
-| nvm + Node.js | JS runtime installer (prompts for default major version, defaults to 24) | `node`, `npm` |
+| nvm + Node.js | JS runtime installer (prompts for default major version, defaults to 26 LTS) | `node`, `npm` |
 | Shell prompt | colored `username@hostname` PS1 for zsh + bash (green/blue) | — |
 | tmux & `dev` | terminal multiplexer + sensible config + instant `dev` session script | `tmux`, `dev` |
 | GitHub CLI | `gh` | `gh` |
@@ -197,7 +197,7 @@ installed (EOL since 2020); guaranteeing a real `python3` avoids the old
 
 ## Node.js (nvm & shell startup optimization)
 
-Installs **nvm** (Node Version Manager) and Node.js. It prompts for a default major version (defaulting to **24** LTS) and allows selecting other major versions (e.g. 25, 26).
+Installs **nvm** (Node Version Manager) and Node.js. It prompts for a default major version (defaulting to **26** Active LTS, `>= 26.15.1`) and allows selecting other supported major versions (e.g. 24).
 
 ### Fast terminal startup (NVM lazy loading)
 Standard NVM setups source the full NVM environment on every terminal load, adding a significant delay (0.5s to 1.5s) to shell startup. To prevent this, the installer automatically optimizes your shell profiles (`~/.zshrc`, `~/.bashrc`, `~/.bash_profile`, and `~/.profile`):

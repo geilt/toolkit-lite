@@ -29,9 +29,9 @@ if [ -n "$ver" ] && [ "$ver" != "N/A" ]; then
   current_default="$(echo "$ver" | tr -d 'v' | cut -d. -f1)"
 fi
 
-# Determine default node version to offer
-NODE_DEFAULT="25"
-if [ -n "${current_default:-}" ]; then
+# Determine default node version to offer (Node 26 Active LTS; never default to EOL 25)
+NODE_DEFAULT="26"
+if [ -n "${current_default:-}" ] && [ "$current_default" != "25" ]; then
   NODE_DEFAULT="$current_default"
 fi
 
@@ -41,9 +41,8 @@ if [ -t 0 ]; then
     printf '\n'
     log "Node.js Version Selection"
     echo "Please choose the default Node.js major version to install/update:"
-    echo "  - 24 (Recommended LTS)"
-    echo "  - 25"
-    echo "  - 26"
+    echo "  - 26 (Recommended Active LTS, >= 26.15.1)"
+    echo "  - 24 (Maintenance LTS)"
     echo "  (or enter any other valid major version number)"
     printf 'Enter version [default %s]: ' "$NODE_DEFAULT"
     read -r ans
@@ -71,11 +70,12 @@ else
   CHOSEN_VERSION="$NODE_DEFAULT"
 fi
 
-# 2. Node install/update
+# 2. Node install/update (resolve concrete patch version, e.g. 26 -> 26.15.1)
 log "node: installing/updating Node.js version $CHOSEN_VERSION"
 nvm install "$CHOSEN_VERSION"
-nvm alias default "$CHOSEN_VERSION" >/dev/null
-nvm use "$CHOSEN_VERSION" >/dev/null
+RESOLVED_VERSION="$(nvm version "$CHOSEN_VERSION" | tr -d 'v')"
+nvm alias default "${RESOLVED_VERSION:-$CHOSEN_VERSION}" >/dev/null
+nvm use "${RESOLVED_VERSION:-$CHOSEN_VERSION}" >/dev/null
 
 # 3. Optimize NVM shell startup if present in shell profiles
 optimize_nvm_in_file() {
